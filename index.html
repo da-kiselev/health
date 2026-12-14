@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Здоровье и аптека — шпаргалка A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F3; --card:#FFFFFF; --ink:#18202A;
+  --stamp:#1F4E8C; --gold:#DFA327; --terra:#C0603A; --alert:#B5382C;
+  --teal:#2A6B78; --muted:#6E7680;
+  --line:rgba(24,32,42,.14);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 90px}
+
+header{padding:34px 0 8px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{font-family:var(--sans);font-weight:600;font-size:clamp(30px,7.6vw,44px);line-height:1.06;margin:12px 0 10px;letter-spacing:-.03em}
+.lede{color:var(--muted);font-size:15px;max-width:52ch;margin:0}
+
+/* экстренная карточка */
+.emcard{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.emhead{background:var(--alert);color:#fff;padding:13px 20px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.emtitle{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.emru{font-size:12.5px;opacity:.9;margin-left:auto}
+.embody{padding:18px 20px 20px}
+.cross{width:17px;height:17px;flex:none;background:#fff;
+  clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%)}
+.emcard .sub{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+.fields{display:grid;gap:10px}
+@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.field .hintru{font-size:12px;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;font-family:var(--sans);font-size:15.5px;color:var(--ink);
+  background:transparent;border:none;border-bottom:1px solid rgba(24,32,42,.28);border-radius:0;padding:6px 2px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--alert);padding-bottom:5px}
+.field textarea{border:1px solid rgba(24,32,42,.28);padding:8px 10px}
+.field textarea:focus{border:2px solid var(--alert);padding:7px 9px}
+.emfoot{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.emline{font-family:var(--display);font-size:17px;font-weight:600;flex:1;min-width:240px}
+.emnote{margin-top:12px;font-size:13px;color:var(--muted)}
+
+.hero{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:30px 20px 18px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;opacity:.45;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' viewBox='0 0 20 12'%3E%3Cpath d='M1 11V1h18v8H7V5h8' fill='none' stroke='%231F4E8C' stroke-width='1'/%3E%3C/svg%3E") repeat-x left top}
+.hero-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.hero-phrase{font-family:var(--display);font-size:clamp(21px,5.4vw,30px);font-weight:600;line-height:1.28;letter-spacing:-.01em}
+.slot{color:var(--stamp);border-bottom:2px solid rgba(31,78,140,.3);display:inline-block;transition:opacity .18s}
+.slot.swap{opacity:0}
+.hero-tr{font-family:var(--mono);font-size:13px;color:var(--teal);margin-top:12px;min-height:1.4em;display:flex;align-items:center;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font-size:13px;padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.hero-note{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:24px 0 4px;position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0}
+.tab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 15px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:3px;cursor:pointer}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.spacer{flex:1}
+
+.step{margin-top:38px}
+.step-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.step-n{font-family:var(--mono);font-size:12px;color:var(--stamp);letter-spacing:.1em}
+.step-n.red{color:var(--alert)}
+.step-t{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.step-s{font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
+
+.tracks{display:grid;gap:6px 26px}
+@media(min-width:760px){.tracks.two{grid-template-columns:1fr 1fr;align-items:start}}
+.track-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 9px;display:flex;align-items:center;gap:8px}
+.track-label.say{color:var(--ink)}
+.track-label.hear{color:var(--teal)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.rows{display:flex;flex-direction:column;gap:7px}
+@media(min-width:760px){.rows.wide{display:grid;grid-template-columns:1fr 1fr;gap:7px}}
+
+.row{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:border-color .15s}
+.row:hover{border-color:rgba(24,32,42,.3)}
+.row:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.row-body{flex:1;min-width:0}
+.row .en{font-family:var(--display);font-size:17.5px;font-weight:600;line-height:1.3}
+.row .tr{font-family:var(--mono);font-size:12.5px;color:var(--teal);margin-top:5px}
+.row .ru{font-size:14px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:max-height .2s,opacity .2s,margin-top .2s}
+.row.open .ru,body.all-ru .row .ru{max-height:5em;opacity:1;margin-top:8px}
+.th{border-bottom:1.5px dotted var(--terra);color:var(--terra)}
+.say.urgent .row{border-left:3px solid var(--alert)}
+
+.spk{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.spk:hover{border-color:var(--ink);color:var(--ink)}
+.spk.playing{background:var(--stamp);border-color:var(--stamp);color:#fff}
+body.no-tts .spk{display:none}
+
+.hear .row{background:rgba(42,107,120,.07);border-style:dashed}
+.hear .row .en{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--teal)}
+
+/* карта тела */
+.inspect{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px 18px;margin-top:16px;display:grid;gap:22px}
+@media(min-width:700px){.inspect{grid-template-columns:190px 1fr;align-items:center}}
+.bodybox svg{display:block;width:100%;max-width:190px;margin:0 auto;height:auto}
+.part{cursor:pointer}
+.part *{transition:fill .15s}
+.part:hover .hit{fill:rgba(31,78,140,.2)}
+.part.sel .hit{fill:rgba(181,56,44,.5)}
+.builder .hint{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.builder .hero-phrase{font-size:clamp(19px,4.6vw,26px)}
+.alt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+
+.bad{display:grid;gap:7px;margin-top:16px}
+@media(min-width:760px){.bad{grid-template-columns:1fr 1fr}}
+.badcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.badcard .no{font-family:var(--display);font-size:16.5px;font-weight:600;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--terra)}
+.badcard .yes{font-family:var(--display);font-size:17.5px;font-weight:600;margin-top:6px;cursor:pointer}
+.badcard .why{font-size:13px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+
+.vocab-group{margin-top:20px}
+.vocab-group h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 8px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:5px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:7px 9px;cursor:pointer}
+.v .en{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.2}
+.v .tr{font-family:var(--mono);font-size:11px;color:var(--teal);margin-top:1px}
+.v .ru{font-size:12.5px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:.2s}
+.v.open .ru,body.all-ru .v .ru{max-height:4em;opacity:1;margin-top:4px}
+
+.dlg{margin-top:14px;display:flex;flex-direction:column;gap:5px}
+.chapter{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);margin:14px 0 4px;display:flex;align-items:center;gap:10px}
+.chapter::after{content:"";flex:1;height:1px;background:var(--line)}
+.line{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:4px;cursor:pointer;border:1px solid transparent}
+.line:hover{border-color:var(--line)}
+.line.w{background:rgba(42,107,120,.07)}
+.line.y{background:var(--card);border-color:var(--line)}
+.line .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;width:34px;flex:none;padding-top:4px}
+.line.w .who{color:var(--teal)}
+.line.y .who{color:var(--stamp)}
+.line .txt{flex:1}
+.line .en{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.3}
+.line.w .en{font-family:var(--mono);font-size:14.5px;font-weight:500;color:var(--teal)}
+.line .ru{font-size:13.5px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:.2s;display:block}
+.line.open .ru,body.all-ru .line .ru{max-height:4em;opacity:1;margin-top:5px}
+.line.active{outline:2px solid var(--stamp);outline-offset:1px}
+
+#trainer{display:none}
+body.mode-train #cards{display:none}
+body.mode-train #trainer{display:block}
+.modeswitch{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:28px 20px;margin:16px auto 0;min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center;max-width:560px}
+.tprompt{font-size:19px;line-height:1.4}
+.tprompt .heard{font-family:var(--mono);font-size:19px;color:var(--teal)}
+.tanswer{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.tanswer .en{font-family:var(--display);font-size:25px;font-weight:700;line-height:1.25}
+.tanswer .tr{font-family:var(--mono);font-size:13px;color:var(--teal);margin-top:9px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:20px}
+.opt{font-family:var(--display);font-size:17px;font-weight:600;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--ink)}
+.opt.right{background:rgba(42,107,120,.17);border-color:var(--teal)}
+.opt.wrong{background:rgba(192,96,58,.14);border-color:var(--terra);opacity:.75}
+.tactions{display:flex;gap:8px;margin:14px auto 0;max-width:560px}
+.btn{flex:1;font-family:var(--sans);font-size:14.5px;font-weight:500;padding:13px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{flex:none;padding:9px 16px;font-size:13.5px}
+.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.progress{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;margin-top:14px;letter-spacing:.08em}
+.done{text-align:center;padding:36px 10px}
+.done .big{font-family:var(--sans);font-size:24px;font-weight:600;letter-spacing:-.02em}
+
+.legend{margin-top:22px;background:rgba(223,163,39,.1);border-left:2px solid var(--gold);padding:12px 15px;font-size:13.5px;color:var(--muted)}
+.legend.red{background:rgba(181,56,44,.08);border-left-color:var(--alert)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+#sosBtn{position:fixed;right:16px;bottom:16px;z-index:20;width:56px;height:56px;border-radius:50%;
+  background:var(--stamp);color:#fff;border:none;cursor:pointer;font-family:var(--display);font-size:26px;font-weight:700;
+  box-shadow:0 6px 20px rgba(24,32,42,.28)}
+#sosBtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#sos{position:fixed;inset:auto 12px 82px 12px;max-width:420px;margin-left:auto;z-index:20;
+  background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:16px;display:none;
+  box-shadow:0 10px 34px rgba(24,32,42,.3);max-height:70vh;overflow:auto}
+#sos.open{display:block}
+#sos h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+#sos p{font-size:13px;color:var(--muted);margin:0 0 12px}
+#sos .row{padding:10px 12px}
+#sos .row .en{font-size:16px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .controls,.chips,#trainer,.hero-note,.spk,#sosBtn,#sos{display:none}
+  body{background:#fff}
+  .row .ru,.v .ru,.line .ru{max-height:none!important;opacity:1!important;margin-top:6px!important}
+  .step,.emcard{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Шпаргалка · уровень A1</div>
+  <h1>Здоровье<br>и аптека</h1>
+  <p class="lede">В экстренной ситуации на A1 не говорят — показывают. Поэтому начинается эта шпаргалка не с фраз, а с карточки, которую нужно заполнить заранее.</p>
+</header>
+
+<section class="emcard">
+  <div class="emhead"><span class="cross"></span><span class="emtitle">Medical information</span><span class="emru">Медицинская карточка</span></div>
+  <div class="embody">
+  <p class="sub">Заполните по-английски, латиницей — и сделайте скриншот. В телефоне она сработает быстрее любых слов.</p>
+  <div class="fields">
+    <div class="field"><label>Full name</label><div class="hintru">Имя и фамилия латиницей</div><input id="f1" autocomplete="off"></div>
+    <div class="field"><label>Date of birth</label><div class="hintru">Дата рождения</div><input id="f2" placeholder="DD.MM.YYYY" autocomplete="off"></div>
+    <div class="field full"><label>Allergies</label><div class="hintru">Аллергии — лекарства, еда. Самая важная строка</div><textarea id="f3" rows="2" placeholder="penicillin, nuts..."></textarea></div>
+    <div class="field full"><label>Chronic conditions</label><div class="hintru">Хронические заболевания</div><textarea id="f4" rows="2" placeholder="asthma, diabetes..."></textarea></div>
+    <div class="field full"><label>Medicines I take every day</label><div class="hintru">Что принимаете постоянно — название и дозировка как на упаковке</div><textarea id="f5" rows="2"></textarea></div>
+    <div class="field"><label>Blood type</label><div class="hintru">Группа крови, если знаете</div><input id="f6" autocomplete="off"></div>
+    <div class="field"><label>Emergency contact</label><div class="hintru">Кому звонить — имя и телефон с кодом страны</div><input id="f7" autocomplete="off"></div>
+    <div class="field full"><label>Insurance company and policy number</label><div class="hintru">Страховая и номер полиса</div><input id="f8" autocomplete="off"></div>
+  </div>
+  <div class="emfoot">
+    <span class="emline" id="emLine">I speak Russian. My English is limited.</span>
+    <button class="spk" id="emSpk" aria-label="Прослушать">▶</button>
+    <button class="btn ghost small" id="emClear">Очистить</button>
+  </div>
+  <p class="emnote">Ничего из введённого никуда не отправляется и не сохраняется: закроете страницу — поля станут пустыми. Поэтому скриншот.</p>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="hero-label">Дежурная фраза этой темы</div>
+  <div class="hero-phrase">I have <span class="slot" id="slot">a headache</span>.</div>
+  <div class="hero-tr"><button class="spk" id="heroSpk" aria-label="Прослушать">▶</button><span id="slotTr"></span></div>
+  <div class="chips" id="chips"></div>
+  <div class="hero-note">Почти любой симптом описывается через <b>I have …</b> Если слова не хватает — работает запасной вариант: показать пальцем и сказать <b>It hurts here.</b></div>
+</section>
+
+<div class="controls">
+  <button class="tab" id="tabCards" aria-selected="true">Карточки</button>
+  <button class="tab" id="tabTrain" aria-selected="false">Тренажёр</button>
+  <span class="spacer"></span>
+  <button class="tab" id="tabRu" aria-pressed="false">Все переводы</button>
+</div>
+
+<div id="cards"></div>
+<div id="trainer"></div>
+
+<footer>Это языковая шпаргалка, а не медицинский справочник: здесь нет ни дозировок, ни названий препаратов, ни советов, что принимать. Она нужна для одного — чтобы вас поняли. Что делать дальше, решает врач или фармацевт.</footer>
+</div>
+
+<button id="sosBtn" aria-label="Фразы на случай, если не понял">?</button>
+<div id="sos" role="dialog" aria-label="Не понял">
+  <h2>Не понял — что сказать</h2>
+  <p>Здесь цена недопонимания выше, чем где-либо. Не стесняйтесь переспрашивать по три раза.</p>
+  <div class="rows" id="sosRows"></div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const HERO=[
+ {en:"a headache",tr:"ай хэв э хэ́дэйк"},
+ {en:"a sore throat",tr:"ай хэв э со *с*ро́ут"},
+ {en:"a temperature",tr:"ай хэв э тэ́мпричэ"},
+ {en:"a cough",tr:"ай хэв э коф"},
+ {en:"a stomach ache",tr:"ай хэв э ста́мэк эйк"}
+];
+
+const SOS=[
+ {en:"Sorry?",tr:"со́ри",ru:"Что, простите? (не расслышал)"},
+ {en:"Can you repeat that, please?",tr:"кэн ю рипи́т *зэ*т, плиз",ru:"Повторите, пожалуйста."},
+ {en:"Can you speak slowly, please?",tr:"кэн ю спик сло́ули, плиз",ru:"Говорите медленнее, пожалуйста."},
+ {en:"I don't understand.",tr:"ай доунт андэстэ́нд",ru:"Я не понимаю."},
+ {en:"Can you write it down?",tr:"кэн ю райт ит да́ун",ru:"Можете написать?"},
+ {en:"I need an interpreter.",tr:"ай нид эн инто́прэтэ",ru:"Мне нужен переводчик."}
+];
+
+const STEPS=[
+ {n:"01",t:"Экстренно",s:"Первые слова",urgent:1,
+  say:[
+   {en:"I need a doctor.",tr:"ай нид э до́кта",ru:"Мне нужен врач."},
+   {en:"Please call an ambulance.",tr:"плиз кол эн э́мбьюлэнс",ru:"Вызовите скорую."},
+   {en:"It's an emergency.",tr:"итс эн име́джэнси",ru:"Это срочно."},
+   {en:"I can't breathe.",tr:"ай кант бри*з*",ru:"Мне трудно дышать."},
+   {en:"My friend is unconscious.",tr:"май фрэнд из анко́ншэс",ru:"Мой друг без сознания."},
+   {en:"Where is the hospital?",tr:"уэ́эр из *зэ* хо́спитл",ru:"Где больница?"},
+   {en:"I have travel insurance.",tr:"ай хэв трэ́вэл инши́урэнс",ru:"У меня туристическая страховка."}],
+  hear:[
+   {en:"What happened?",tr:"уот хэ́пэнд",ru:"Что случилось?"},
+   {en:"Where are you?",tr:"уэ́эр а ю",ru:"Где вы находитесь?"},
+   {en:"Stay calm. Help is coming.",tr:"стэй кам. хэлп из ка́мин",ru:"Спокойно. Помощь едет."},
+   {en:"Can you walk?",tr:"кэн ю уок",ru:"Идти можете?"}]},
+
+ {n:"02",t:"Что со мной",s:"Описываем симптом",
+  say:[
+   {en:"I have a temperature.",tr:"ай хэв э тэ́мпричэ",ru:"У меня температура."},
+   {en:"It hurts here.",tr:"ит хётс хи́э",ru:"Болит здесь."},
+   {en:"I feel sick.",tr:"ай фил сик",ru:"Меня тошнит."},
+   {en:"I feel dizzy.",tr:"ай фил ди́зи",ru:"У меня кружится голова."},
+   {en:"I don't feel well.",tr:"ай доунт фил уэл",ru:"Мне нехорошо."},
+   {en:"Since yesterday.",tr:"синс йе́стэдэй",ru:"Со вчерашнего дня."},
+   {en:"For three days.",tr:"фо *сри* дэйз",ru:"Уже три дня."},
+   {en:"I'm allergic to penicillin.",tr:"айм эле́джик ту пэнэси́лин",ru:"У меня аллергия на пенициллин."}],
+  hear:[
+   {en:"How do you feel?",tr:"хау ду ю фил",ru:"Как вы себя чувствуете?"},
+   {en:"Is it better or worse?",tr:"из ит бэ́та о уёс",ru:"Лучше или хуже?"},
+   {en:"Did you eat anything unusual?",tr:"дид ю ит э́ни*син* анью́жуэл",ru:"Ели что-нибудь необычное?"}]},
+
+ {n:"04",t:"Что спросит врач",s:"Главный блок на узнавание",one:1,
+  hear:[
+   {en:"What's the problem?",tr:"уотс *зэ* про́блэм",ru:"Что вас беспокоит?"},
+   {en:"Where does it hurt?",tr:"уэ́э даз ит хёт",ru:"Где болит?"},
+   {en:"Does it hurt here?",tr:"даз ит хёт хи́э",ru:"Здесь болит?"},
+   {en:"How long?",tr:"хау лон",ru:"Как давно?"},
+   {en:"Open your mouth.",tr:"о́упэн ё ма́у*с*",ru:"Откройте рот."},
+   {en:"Breathe in. Breathe out.",tr:"бри*з* ин. бри*з* аут",ru:"Вдох. Выдох."},
+   {en:"Take a deep breath.",tr:"тэйк э дип брэ*с*",ru:"Глубокий вдох."},
+   {en:"Lie down, please.",tr:"лай да́ун, плиз",ru:"Лягте, пожалуйста."},
+   {en:"Take off your shirt.",tr:"тэйк оф ё шёт",ru:"Снимите рубашку."},
+   {en:"Are you allergic to anything?",tr:"а ю эле́джик ту э́ни*син*",ru:"Аллергия на что-нибудь есть?"},
+   {en:"Are you taking any medicine?",tr:"а ю тэ́йкин э́ни мэ́дсин",ru:"Принимаете какие-нибудь лекарства?"},
+   {en:"Do you have insurance?",tr:"ду ю хэв инши́урэнс",ru:"У вас есть страховка?"},
+   {en:"You need a blood test.",tr:"ю нид э блад тэст",ru:"Нужен анализ крови."},
+   {en:"I'll give you a prescription.",tr:"айл гив ю э прискри́пшн",ru:"Я выпишу рецепт."},
+   {en:"Come back in three days.",tr:"кам бэк ин *сри* дэйз",ru:"Приходите через три дня."},
+   {en:"It's nothing serious.",tr:"итс на́*син* си́эриэс",ru:"Ничего серьёзного."}]},
+
+ {n:"05",t:"В аптеке",s:"Чаще всего дело кончается здесь",
+  say:[
+   {en:"Do you have something for a headache?",tr:"ду ю хэв са́м*син* фо э хэ́дэйк",ru:"Есть что-нибудь от головной боли?"},
+   {en:"I need a painkiller.",tr:"ай нид э пэ́йнкилэ",ru:"Мне нужно обезболивающее."},
+   {en:"Do I need a prescription?",tr:"ду ай нид э прискри́пшн",ru:"Нужен рецепт?"},
+   {en:"How many times a day?",tr:"хау мэ́ни таймз э дэй",ru:"Сколько раз в день?"},
+   {en:"Is it OK with my allergy?",tr:"из ит оукэ́й уи*з* май э́лэджи",ru:"Это подходит при моей аллергии?"},
+   {en:"Can you write it down?",tr:"кэн ю райт ит да́ун",ru:"Можете написать?"}],
+  hear:[
+   {en:"Twice a day, after food.",tr:"туа́йс э дэй, а́фтэ фуд",ru:"Два раза в день, после еды."},
+   {en:"Take it for five days.",tr:"тэйк ит фо файв дэйз",ru:"Принимайте пять дней."},
+   {en:"You need a prescription for this.",tr:"ю нид э прискри́пшн фо *з*ис",ru:"На это нужен рецепт."},
+   {en:"This one is stronger.",tr:"*з*ис уан из стро́нгэ",ru:"Это посильнее."},
+   {en:"Not with alcohol.",tr:"нот уи*з* э́лкэхол",ru:"Не совмещать с алкоголем."},
+   {en:"See a doctor if it's not better.",tr:"си э до́кта иф итс нот бэ́та",ru:"Если не станет лучше — к врачу."}]}
+];
+
+const BODY={
+ head:{en:"head",tr:"хэд",ru:"голова"},
+ eye:{en:"eye",tr:"ай",ru:"глаз"},
+ ear:{en:"ear",tr:"и́э",ru:"ухо"},
+ tooth:{en:"tooth",tr:"ту*с*",ru:"зуб"},
+ throat:{en:"throat",tr:"*с*ро́ут",ru:"горло"},
+ chest:{en:"chest",tr:"чест",ru:"грудь"},
+ stomach:{en:"stomach",tr:"ста́мэк",ru:"живот"},
+ arm:{en:"arm",tr:"ам",ru:"рука (от плеча)"},
+ hand:{en:"hand",tr:"хэнд",ru:"кисть"},
+ knee:{en:"knee",tr:"ни",ru:"колено"},
+ leg:{en:"leg",tr:"лег",ru:"нога"},
+ foot:{en:"foot",tr:"фут",ru:"ступня"}
+};
+
+const BAD=[
+ {no:"I feel myself bad.",yes:"I don't feel well.",why:"Дословная калька с «я себя чувствую». В английском myself здесь меняет смысл на неприличный — врач в лучшем случае удивится."},
+ {no:"I am temperature.",yes:"I have a temperature.",why:"Симптом не «есть я», а «у меня есть». Все симптомы идут через have."},
+ {no:"I drink tablets.",yes:"I take tablets.",why:"Лекарства не пьют, а «берут» — take. Drink только про жидкости."},
+ {no:"My head is sick.",yes:"I have a headache.",why:"Sick — это про тошноту и болезнь целиком, не про боль в части тела."},
+ {no:"I want to make analysis.",yes:"I need a blood test.",why:"Анализ — это test. Analysis по-английски про исследование данных, не про кровь."},
+ {no:"I have a strong pain.",yes:"I have a bad pain.",why:"Боль бывает bad или severe. Strong — про кофе и запахи."},
+ {no:"Medicine from cough, please.",yes:"Something for a cough, please.",why:"Лекарство не «от», а «для» — for. From здесь звучит как «лекарство из кашля»."},
+ {no:"I am ill on my stomach.",yes:"My stomach hurts.",why:"Проще и надёжнее: назвать часть тела и сказать hurts."}
+];
+
+const DIALOGUE=[
+ {c:"В аптеке"},
+ {w:0,en:"Excuse me. Do you have something for a sore throat?",ru:"Извините. Есть что-нибудь от боли в горле?"},
+ {w:1,en:"Yes. How long have you had it?",ru:"Да. Как давно?"},
+ {w:0,en:"Since yesterday.",ru:"Со вчерашнего дня."},
+ {w:1,en:"Do you have a temperature?",ru:"Температура есть?"},
+ {w:0,en:"Yes, thirty-eight.",ru:"Да, тридцать восемь."},
+ {w:1,en:"Take these, twice a day after food.",ru:"Принимайте эти, два раза в день после еды."},
+ {w:0,en:"Do I need a prescription?",ru:"Нужен рецепт?"},
+ {w:1,en:"No, not for these. See a doctor if it's not better in three days.",ru:"Нет, на эти не нужен. Если через три дня не станет лучше — к врачу."},
+ {c:"У врача"},
+ {w:1,en:"Good morning. What's the problem?",ru:"Доброе утро. Что вас беспокоит?"},
+ {w:0,en:"My stomach hurts.",ru:"У меня болит живот."},
+ {w:1,en:"Does it hurt here?",ru:"Здесь болит?"},
+ {w:0,en:"Yes, it hurts there.",ru:"Да, там болит."},
+ {w:1,en:"How long?",ru:"Как давно?"},
+ {w:0,en:"For two days.",ru:"Два дня."},
+ {w:1,en:"Are you allergic to anything?",ru:"Аллергия на что-нибудь есть?"},
+ {w:0,en:"Yes, I'm allergic to penicillin.",ru:"Да, аллергия на пенициллин."},
+ {w:1,en:"Lie down, please... It's nothing serious.",ru:"Лягте, пожалуйста... Ничего серьёзного."},
+ {w:0,en:"Can I have a receipt for my insurance?",ru:"Можно чек для страховой?"},
+ {w:1,en:"Of course. Come back in three days.",ru:"Конечно. Приходите через три дня."}
+];
+
+const VOCAB=[
+ {g:"Тело",items:[{en:"head",tr:"хэд",ru:"голова"},{en:"throat",tr:"*с*ро́ут",ru:"горло"},{en:"tooth",tr:"ту*с*",ru:"зуб"},{en:"ear",tr:"и́э",ru:"ухо"},{en:"chest",tr:"чест",ru:"грудь"},{en:"stomach",tr:"ста́мэк",ru:"живот"},{en:"back",tr:"бэк",ru:"спина"},{en:"shoulder",tr:"шо́улдэ",ru:"плечо"},{en:"arm",tr:"ам",ru:"рука"},{en:"hand",tr:"хэнд",ru:"кисть"},{en:"leg",tr:"лег",ru:"нога"},{en:"knee",tr:"ни",ru:"колено"},{en:"foot",tr:"фут",ru:"ступня"},{en:"skin",tr:"скин",ru:"кожа"}]},
+ {g:"Симптомы",items:[{en:"pain",tr:"пэйн",ru:"боль"},{en:"temperature",tr:"тэ́мпричэ",ru:"температура"},{en:"cough",tr:"коф",ru:"кашель"},{en:"a cold",tr:"э ко́улд",ru:"простуда"},{en:"flu",tr:"флу",ru:"грипп"},{en:"rash",tr:"рэш",ru:"сыпь"},{en:"swollen",tr:"суо́улэн",ru:"опухший"},{en:"bleeding",tr:"бли́дин",ru:"кровотечение"}]},
+ {g:"Курортные беды",items:[{en:"sunburn",tr:"са́нбён",ru:"солнечный ожог"},{en:"sunstroke",tr:"са́нстроук",ru:"солнечный удар"},{en:"food poisoning",tr:"фуд по́йзонин",ru:"отравление"},{en:"insect bite",tr:"и́нсэкт байт",ru:"укус насекомого"},{en:"jellyfish sting",tr:"дже́лифиш стин",ru:"ожог медузы"},{en:"sea urchin",tr:"си о́чин",ru:"морской ёж"},{en:"sprained ankle",tr:"спрэйнд э́нкл",ru:"растянутая лодыжка"}]},
+ {g:"Аптека",items:[{en:"pharmacy",tr:"фа́мэси",ru:"аптека"},{en:"prescription",tr:"прискри́пшн",ru:"рецепт"},{en:"painkiller",tr:"пэ́йнкилэ",ru:"обезболивающее"},{en:"tablet",tr:"тэ́блэт",ru:"таблетка"},{en:"plaster",tr:"пла́стэ",ru:"пластырь"},{en:"bandage",tr:"бэ́ндидж",ru:"бинт"},{en:"antiseptic",tr:"энтисе́птик",ru:"антисептик"},{en:"sun cream",tr:"сан крим",ru:"солнцезащитный крем"},{en:"thermometer",tr:"*с*эмо́митэ",ru:"градусник"}]},
+ {g:"Куда идти",items:[{en:"doctor",tr:"до́кта",ru:"врач"},{en:"nurse",tr:"нёс",ru:"медсестра"},{en:"hospital",tr:"хо́спитл",ru:"больница"},{en:"clinic",tr:"кли́ник",ru:"поликлиника"},{en:"emergency room",tr:"име́джэнси рум",ru:"приёмный покой"},{en:"ambulance",tr:"э́мбьюлэнс",ru:"скорая"},{en:"insurance",tr:"инши́урэнс",ru:"страховка"}]}
+];
+
+const CORE=[
+ {ru:"Мне нужен врач.",en:"I need a doctor.",tr:"ай нид э до́кта"},
+ {ru:"Вызовите скорую.",en:"Please call an ambulance.",tr:"плиз кол эн э́мбьюлэнс"},
+ {ru:"У меня болит голова.",en:"I have a headache.",tr:"ай хэв э хэ́дэйк"},
+ {ru:"У меня температура.",en:"I have a temperature.",tr:"ай хэв э тэ́мпричэ"},
+ {ru:"Болит здесь.",en:"It hurts here.",tr:"ит хётс хи́э"},
+ {ru:"Меня тошнит.",en:"I feel sick.",tr:"ай фил сик"},
+ {ru:"Со вчерашнего дня.",en:"Since yesterday.",tr:"синс йе́стэдэй"},
+ {ru:"У меня аллергия на пенициллин.",en:"I'm allergic to penicillin.",tr:"айм эле́джик ту пэнэси́лин"},
+ {ru:"Есть что-нибудь от боли в горле?",en:"Do you have something for a sore throat?",tr:"ду ю хэв са́м*син* фо э со *с*ро́ут"},
+ {ru:"Нужен рецепт?",en:"Do I need a prescription?",tr:"ду ай нид э прискри́пшн"},
+ {ru:"Сколько раз в день?",en:"How many times a day?",tr:"хау мэ́ни таймз э дэй"},
+ {ru:"У меня есть страховка.",en:"I have travel insurance.",tr:"ай хэв трэ́вэл инши́урэнс"}
+];
+
+const REACT=[
+ {q:"What's the problem?",opts:["My stomach hurts.","Yes, please.","At eleven."],a:0},
+ {q:"Where does it hurt?",opts:["Since yesterday.","It hurts here.","Twice a day."],a:1},
+ {q:"How long?",opts:["Two euros.","Yes, it does.","For two days."],a:2},
+ {q:"Does it hurt here?",opts:["Yes, it does.","No, thank you.","I have insurance."],a:0},
+ {q:"Are you allergic to anything?",opts:["Yes, to penicillin.","No, I'm fine, thank you.","Twice a day."],a:0},
+ {q:"Are you taking any medicine?",opts:["Yes, I drink tablets.","No, nothing.","It hurts here."],a:1},
+ {q:"Do you have a temperature?",opts:["Yes, thirty-eight.","Yes, it's far.","No, after food."],a:0},
+ {q:"Open your mouth, please.",opts:["Where is the pharmacy?","OK. Like this?","No, I don't."],a:1},
+ {q:"Twice a day, after food.",opts:["Thank you. For how many days?","No, it's not far.","Yes, I'm allergic."],a:0},
+ {q:"You need a prescription for this.",opts:["OK. Where can I see a doctor?","Yes, twice a day.","No, it's a sunburn."],a:0},
+ {q:"Do you have insurance?",opts:["Yes, here is my policy.","No, since yesterday.","Yes, it hurts."],a:0},
+ {q:"Come back in three days.",opts:["OK, thank you, doctor.","Yes, I feel dizzy now.","Two tablets, please."],a:0}
+];
+
+/* ---------- helpers ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tr=s=>esc(s).replace(/\*(.+?)\*/g,'<span class="th">$1</span>');
+
+/* ---------- speech ---------- */
+const TTS=('speechSynthesis' in window);
+if(!TTS)document.body.classList.add('no-tts');
+let voice=null;
+function pickVoice(){
+  const v=speechSynthesis.getVoices().filter(x=>/^en([-_]|$)/i.test(x.lang));
+  voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null;
+}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text,opts={}){
+  if(!TTS)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  if(voice)u.voice=voice;
+  u.lang=voice?voice.lang:'en-GB';
+  u.rate=opts.rate||.85;u.pitch=opts.pitch||1;
+  if(opts.onend)u.onend=opts.onend;
+  speechSynthesis.speak(u);
+}
+function flash(btn){
+  if(!btn)return;
+  document.querySelectorAll('.spk.playing').forEach(b=>b.classList.remove('playing'));
+  btn.classList.add('playing');
+  setTimeout(()=>btn.classList.remove('playing'),900);
+}
+
+/* ---------- карточка ---------- */
+document.getElementById('emSpk').onclick=e=>{
+  speak("I speak Russian. My English is limited.");flash(e.currentTarget);};
+document.getElementById('emClear').onclick=()=>{
+  document.querySelectorAll('.emcard input,.emcard textarea').forEach(i=>i.value='');};
+
+/* ---------- hero ---------- */
+const slot=document.getElementById('slot'),slotTr=document.getElementById('slotTr'),chips=document.getElementById('chips');
+let heroI=0;
+HERO.forEach((h,i)=>{
+  const b=document.createElement('button');
+  b.className='chip';b.textContent=h.en;b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=()=>{
+    [...chips.children].forEach(c=>c.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');heroI=i;
+    slot.classList.add('swap');
+    setTimeout(()=>{slot.textContent=h.en;slotTr.innerHTML=tr(h.tr);slot.classList.remove('swap');},170);
+  };
+  chips.appendChild(b);
+});
+slotTr.innerHTML=tr(HERO[0].tr);
+document.getElementById('heroSpk').onclick=e=>{speak("I have "+HERO[heroI].en+".");flash(e.currentTarget);};
+
+/* ---------- render ---------- */
+function rowsHTML(list){
+  return list.map(p=>`<div class="row" role="button" tabindex="0" data-say="${esc(p.en)}">
+    <button class="spk" aria-label="Прослушать" tabindex="-1">▶</button>
+    <div class="row-body"><div class="en">${esc(p.en)}</div>
+      <div class="tr">${tr(p.tr)}</div><div class="ru">${esc(p.ru)}</div></div></div>`).join('');
+}
+document.getElementById('sosRows').innerHTML=rowsHTML(SOS);
+
+function stepHTML(s){
+  if(s.one)return `<section class="step">
+    <div class="step-head"><span class="step-n">${s.n}</span><span class="step-t">${s.t}</span><span class="step-s">${s.s}</span></div>
+    <div class="track-label hear"><span class="dot"></span>Я слышу — только узнать на слух</div>
+    <div class="rows wide hear">${rowsHTML(s.hear)}</div></section>`;
+  return `<section class="step">
+    <div class="step-head"><span class="step-n${s.urgent?' red':''}">${s.n}</span><span class="step-t">${s.t}</span><span class="step-s">${s.s}</span></div>
+    <div class="tracks two">
+      <div class="track"><div class="track-label say"><span class="dot"></span>Я говорю</div>
+        <div class="rows say${s.urgent?' urgent':''}">${rowsHTML(s.say)}</div></div>
+      <div class="track"><div class="track-label hear"><span class="dot"></span>Я слышу — только узнать на слух</div>
+        <div class="rows hear">${rowsHTML(s.hear)}</div></div>
+    </div></section>`;
+}
+
+const FIGURE=`<svg viewBox="0 0 160 330" role="img" aria-label="Схема тела">
+  <g class="part" data-part="head"><circle class="hit" cx="80" cy="32" r="25" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="eye">
+    <circle class="hit" cx="71" cy="27" r="5" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.3"/>
+    <circle class="hit" cx="89" cy="27" r="5" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.3"/></g>
+  <g class="part" data-part="tooth"><ellipse class="hit" cx="80" cy="44" rx="9" ry="5" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.3"/></g>
+  <g class="part" data-part="ear">
+    <ellipse class="hit" cx="54" cy="32" rx="5" ry="8" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.3"/>
+    <ellipse class="hit" cx="106" cy="32" rx="5" ry="8" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.3"/></g>
+  <g class="part" data-part="throat"><rect class="hit" x="70" y="58" width="20" height="16" rx="5" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="chest"><rect class="hit" x="50" y="78" width="60" height="46" rx="10" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="stomach"><rect class="hit" x="53" y="128" width="54" height="42" rx="10" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="arm">
+    <rect class="hit" x="24" y="82" width="20" height="82" rx="10" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/>
+    <rect class="hit" x="116" y="82" width="20" height="82" rx="10" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="hand">
+    <circle class="hit" cx="34" cy="176" r="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/>
+    <circle class="hit" cx="126" cy="176" r="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="leg">
+    <rect class="hit" x="55" y="176" width="22" height="112" rx="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/>
+    <rect class="hit" x="83" y="176" width="22" height="112" rx="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="knee">
+    <circle class="hit" cx="66" cy="238" r="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/>
+    <circle class="hit" cx="94" cy="238" r="11" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+  <g class="part" data-part="foot">
+    <ellipse class="hit" cx="66" cy="298" rx="14" ry="9" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/>
+    <ellipse class="hit" cx="94" cy="298" rx="14" ry="9" fill="rgba(24,32,42,.07)" stroke="#18202A" stroke-width="1.5"/></g>
+</svg>`;
+
+document.getElementById('cards').innerHTML=
+ stepHTML(STEPS[0])
+ +`<div class="legend red"><b>112.</b> Единый номер экстренных служб в Италии, Греции и по всему Евросоюзу. Бесплатно, с любого телефона, часто отвечают и по-английски. Скорая на юге Европы платная для туристов — поэтому страховка и её номер в карточке выше.</div>`
+ +stepHTML(STEPS[1])
+
+ +`<section class="step">
+    <div class="step-head"><span class="step-n">03</span><span class="step-t">Где болит</span><span class="step-s">ткните в место</span></div>
+    <div class="inspect">
+      <div class="bodybox">${FIGURE}</div>
+      <div class="builder">
+        <div class="hint">Выберите часть тела</div>
+        <div class="hero-phrase">My <span class="slot" id="bSlot">head</span> hurts.</div>
+        <div class="hero-tr"><button class="spk" id="bSpk" aria-label="Прослушать">▶</button><span id="bTr"></span></div>
+        <div class="alt">Не вспомнили слово — не страшно. Покажите пальцем и скажите <b>It hurts here.</b> Врача это устроит полностью.</div>
+      </div>
+    </div>
+  </section>`
+
+ +stepHTML(STEPS[2])+stepHTML(STEPS[3])
+
+ +`<section class="step">
+    <div class="step-head"><span class="step-n">⚠</span><span class="step-t">Так не говори</span><span class="step-s">калька с русского</span></div>
+    <div class="bad">${BAD.map(b=>`<div class="badcard">
+      <div class="no">${esc(b.no)}</div>
+      <div class="yes" role="button" tabindex="0" data-say="${esc(b.yes)}">${esc(b.yes)}</div>
+      <div class="why">${esc(b.why)}</div></div>`).join('')}</div>
+  </section>`
+
+ +`<section class="step">
+    <div class="step-head"><span class="step-n">▶</span><span class="step-t">Два разговора целиком</span><span class="step-s">разыграть по ролям</span></div>
+    <div class="tactions" style="margin-top:14px"><button class="btn ghost" id="playAll">Прослушать диалог</button></div>
+    <div class="dlg" id="dlg">${DIALOGUE.map((l,i)=>l.c
+      ?`<div class="chapter">${esc(l.c)}</div>`
+      :`<div class="line ${l.w?'w':'y'}" data-i="${i}" role="button" tabindex="0" data-say="${esc(l.en)}">
+          <span class="who">${l.w?'Он':'Я'}</span>
+          <span class="txt"><span class="en">${esc(l.en)}</span><span class="ru">${esc(l.ru)}</span></span>
+        </div>`).join('')}</div>
+  </section>`
+
+ +`<section class="step">
+    <div class="step-head"><span class="step-n">＋</span><span class="step-t">Слова</span><span class="step-s">для узнавания и подстановки</span></div>
+    ${VOCAB.map(v=>`<div class="vocab-group"><h3>${v.g}</h3><div class="vocab">
+      ${v.items.map(i=>`<div class="v" role="button" tabindex="0" data-say="${esc(i.en)}">
+        <div class="en">${esc(i.en)}</div><div class="tr">${tr(i.tr)}</div><div class="ru">${esc(i.ru)}</div></div>`).join('')}
+    </div></div>`).join('')}
+    <div class="legend"><b>Аптеку видно издалека</b> — по зелёному кресту над входом, обычно мигающему. Вывеска: <i>farmacia</i> в Италии, <i>φαρμακείο</i> в Греции. Ночью и в выходные работает одна дежурная аптека на район — <i>farmacia di turno</i>. Её адрес вывешен на двери каждой закрытой аптеки, так что искать можно от ближайшей.</div>
+  </section>`;
+
+/* ---------- карта тела ---------- */
+let bKey='head';
+const bSlot=document.getElementById('bSlot'),bTr=document.getElementById('bTr');
+function bodyPhrase(){return `My ${BODY[bKey].en} hurts.`;}
+function renderBody(){
+  bSlot.textContent=BODY[bKey].en;
+  bTr.innerHTML=tr(`май ${BODY[bKey].tr} хётс`);
+  document.querySelectorAll('.part').forEach(g=>g.classList.toggle('sel',g.dataset.part===bKey));
+}
+document.querySelectorAll('.part').forEach(g=>{
+  g.setAttribute('role','button');g.setAttribute('tabindex','0');
+  g.setAttribute('aria-label',BODY[g.dataset.part].ru);
+  const pick=()=>{bKey=g.dataset.part;renderBody();speak(bodyPhrase());};
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+document.getElementById('bSpk').onclick=e=>{e.stopPropagation();speak(bodyPhrase());flash(e.currentTarget);};
+renderBody();
+
+/* ---------- interactions ---------- */
+document.addEventListener('click',e=>{
+  const spk=e.target.closest('.spk');
+  if(spk){const host=spk.closest('[data-say]');
+    if(host){e.stopPropagation();speak(host.dataset.say);flash(spk);return;}}
+  const yes=e.target.closest('.yes[data-say]');
+  if(yes){speak(yes.dataset.say);return;}
+  const row=e.target.closest('.row,.v,.line');
+  if(row){row.classList.toggle('open');
+    if(row.classList.contains('line')||row.classList.contains('v'))speak(row.dataset.say);
+    return;}
+  if(!e.target.closest('#sos,#sosBtn'))document.getElementById('sos').classList.remove('open');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){document.getElementById('sos').classList.remove('open');return;}
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const el=e.target.closest('.row[data-say],.v[data-say],.line[data-say],.yes[data-say]');
+  if(el){e.preventDefault();el.classList.toggle('open');speak(el.dataset.say);}
+});
+document.getElementById('sosBtn').onclick=()=>document.getElementById('sos').classList.toggle('open');
+
+/* ---------- dialogue ---------- */
+let playing=false;
+document.getElementById('playAll').onclick=function(){
+  const btn=this;
+  if(playing){speechSynthesis.cancel();playing=false;btn.textContent="Прослушать диалог";
+    document.querySelectorAll('.line.active').forEach(l=>l.classList.remove('active'));return;}
+  if(!TTS)return;
+  playing=true;btn.textContent="Стоп";
+  let i=0;
+  const next=()=>{
+    document.querySelectorAll('.line.active').forEach(l=>l.classList.remove('active'));
+    while(i<DIALOGUE.length&&DIALOGUE[i].c)i++;
+    if(!playing||i>=DIALOGUE.length){playing=false;btn.textContent="Прослушать диалог";return;}
+    const line=DIALOGUE[i];
+    const el=document.querySelector('.line[data-i="'+i+'"]');
+    if(el){el.classList.add('active');el.scrollIntoView({block:'center',behavior:'smooth'});}
+    i++;
+    speak(line.en,{rate:line.w?.9:.82,pitch:line.w?1.12:.92,onend:()=>setTimeout(next,420)});
+  };
+  next();
+};
+
+/* ---------- controls ---------- */
+const tabCards=document.getElementById('tabCards'),tabTrain=document.getElementById('tabTrain'),tabRu=document.getElementById('tabRu');
+tabCards.onclick=()=>{document.body.classList.remove('mode-train');tabCards.setAttribute('aria-selected','true');tabTrain.setAttribute('aria-selected','false');};
+tabTrain.onclick=()=>{document.body.classList.add('mode-train');tabTrain.setAttribute('aria-selected','true');tabCards.setAttribute('aria-selected','false');startTrainer();};
+tabRu.onclick=()=>{const on=document.body.classList.toggle('all-ru');tabRu.setAttribute('aria-pressed',on);};
+
+/* ---------- trainer ---------- */
+const trainer=document.getElementById('trainer');
+let mode='translate',deck=[],idx=0,shown=false,picked=-1;
+function startTrainer(){
+  deck=(mode==='translate'?[...CORE]:[...REACT]).sort(()=>Math.random()-.5);
+  idx=0;shown=false;picked=-1;render();
+}
+function switcher(){
+  return `<div class="modeswitch">
+    <button class="tab" data-mode="translate" aria-selected="${mode==='translate'}">Перевести</button>
+    <button class="tab" data-mode="react" aria-selected="${mode==='react'}">Ответь врачу</button></div>`;
+}
+function bind(){
+  trainer.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+    if(mode===b.dataset.mode)return;mode=b.dataset.mode;startTrainer();});
+}
+function render(){
+  if(idx>=deck.length){
+    trainer.innerHTML=switcher()+`<div class="done"><div class="big">Круг пройден</div>
+      <p style="color:var(--muted)">${deck.length} из ${deck.length}.</p>
+      <button class="btn ghost" id="again" style="max-width:220px;margin:0 auto">Ещё раз</button></div>`;
+    bind();document.getElementById('again').onclick=startTrainer;return;
+  }
+  const c=deck[idx];
+  if(mode==='translate'){
+    trainer.innerHTML=switcher()+`
+      <div class="tcard"><div class="tprompt">${esc(c.ru)}</div>
+        ${shown?`<div class="tanswer"><div class="en">${esc(c.en)}</div><div class="tr">${tr(c.tr)}</div></div>`:''}</div>
+      <div class="tactions">${shown
+        ?`<button class="btn ghost" id="repeat">Повторить позже</button><button class="btn" id="next">Знаю</button>`
+        :`<button class="btn" id="show">Показать ответ</button>`}</div>
+      <div class="progress">${idx+1} / ${deck.length}</div>`;
+    bind();
+    if(!shown)document.getElementById('show').onclick=()=>{shown=true;render();speak(deck[idx].en);};
+    else{
+      document.getElementById('next').onclick=()=>{idx++;shown=false;render();};
+      document.getElementById('repeat').onclick=()=>{deck.push(deck[idx]);idx++;shown=false;render();};
+    }
+  }else{
+    trainer.innerHTML=switcher()+`
+      <div class="tcard">
+        <div class="tprompt">Вам говорят:<br><span class="heard">${esc(c.q)}</span>
+          <button class="spk" id="qspk" style="display:inline-flex;margin-left:8px;vertical-align:middle" aria-label="Прослушать">▶</button></div>
+        <div class="opts">${c.opts.map((o,i)=>`<button class="opt ${picked>-1?(i===c.a?'right':(i===picked?'wrong':'')):''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      </div>
+      <div class="tactions">${picked>-1?`<button class="btn" id="next">Дальше</button>`:''}</div>
+      <div class="progress">${idx+1} / ${deck.length}</div>`;
+    bind();
+    const qs=document.getElementById('qspk');
+    if(qs)qs.onclick=e=>{e.stopPropagation();speak(c.q,{pitch:1.12,rate:.9});flash(e.currentTarget);};
+    if(picked<0)trainer.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{picked=+b.dataset.i;render();speak(c.opts[c.a]);});
+    else document.getElementById('next').onclick=()=>{if(picked!==c.a)deck.push(c);idx++;picked=-1;render();};
+  }
+}
+</script>
+</body>
+</html>
